@@ -1,0 +1,20 @@
+{
+  "captured_at_utc": "2026-12-04T17:23:58.110698+00:00",
+  "python_version": "3.12.3",
+  "python_implementation": "CPython",
+  "platform_system": "Linux",
+  "repo_git_commit": "94b35b7e0f04a151b8e6554a4b898991e07bb029",
+  "simulator_git_commit": "7ebad1ecabd28a7000add2d05f888aa2e837c2cc",
+  "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "gymnasium": "1.3.0",
+    "pybullet": "3.2.7",
+    "stable-baselines3": "2.9.0",
+    "torch": "2.14.0",
+    "gym-pybullet-drones": "2.2.0",
+    "setuptools": "84.0.0"
+  },
+  "note": "Version metadata only; does not validate scientific reproducibility."
+}

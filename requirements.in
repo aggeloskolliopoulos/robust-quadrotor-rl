@@ -1,0 +1,11 @@
+# Direct Python dependencies used by this project (NOT version-pinned).
+# Install the compatible sibling gym-pybullet-drones checkout separately.
+# For a reproducible snapshot of the original working venv run:
+#   python scripts/capture_environment.py
+numpy
+gymnasium
+pybullet
+stable-baselines3
+torch
+scipy
+matplotlib

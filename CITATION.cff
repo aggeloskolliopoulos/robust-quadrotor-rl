@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite this software and the accompanying report."
+type: software
+title: "Robust Quadrotor Control with Soft Actor-Critic"
+authors:
+  - family-names: Kolliopoulos
+    given-names: Angelos
+repository-code: "https://github.com/aggeloskolliopoulos/robust-quadrotor-rl"
+license: MIT

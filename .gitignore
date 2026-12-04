@@ -8,3 +8,9 @@ results/
 .vscode/
 
 *.egg-info/
+# Local packaging and release artifacts
+/dist/
+/Quadrotor_GitHub_Publication_Update.zip
+*:Zone.Identifier
+/GITIGNORE_ADDITIONS.txt
+/INSTALL_STEPS.md
