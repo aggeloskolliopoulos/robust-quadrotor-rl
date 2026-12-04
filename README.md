@@ -10,6 +10,8 @@
 
 📄 **[Read the full research report (PDF)](docs/Quadrotor_SAC_Robustness_Report.pdf)**
 
+📦 **[Download pretrained SAC models (v1.0.0)](https://github.com/aggeloskolliopoulos/robust-quadrotor-rl/releases/download/v1.0.0/sac_checkpoints_v1.zip)**
+
 This repository documents the development, training, and evaluation of a **Soft Actor-Critic (SAC)** controller for a simulated Crazyflie 2.X quadrotor. The policy directly commands all four motors; unlike a high-level RL approach, it does **not** rely on a separate PID attitude stabilizer. Its performance is compared with `gym-pybullet-drones`' cascaded `DSLPIDControl` under nominal trajectories and multiple out-of-distribution perturbations.
 
 ## Key results
