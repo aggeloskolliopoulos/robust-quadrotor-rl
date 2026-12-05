@@ -201,24 +201,30 @@ The principal SAC training scripts are organized as a staged pipeline:
 
 The source scripts preserve the checkpoint paths used in the experiments. **They are not yet a fully portable, one-command training pipeline:** rerunning from an empty directory requires selecting/creating the preceding checkpoints and updating the recorded paths where necessary. See the report for the training chronology, reward-function ablations, and checkpoint-selection methodology.
 
+
 ## Reproducibility and model weights
 
-The evaluation scripts reference **two exact checkpoint files**:
+The pretrained SAC Baseline 30k and Final 20k models are available in the [v1.0.0 GitHub Release](https://github.com/aggeloskolliopoulos/robust-quadrotor-rl/releases/tag/v1.0.0).
+
+Download `sac_checkpoints_v1.zip` and extract it into the repository root, preserving the original directory structure.
+
+The evaluation scripts reference these checkpoint paths:
 
 ```text
 results/checkpoints/curriculum_ablation_baseline_seed42_20261114_145522_495268/checkpoints/sac_curriculum_ablation_030000_steps.zip
 results/checkpoints/sac_long_nominal_from_baseline30k_seed42_20261120_150049_642310/checkpoints/sac_long_nominal_020000_steps.zip
 ```
 
-The complete history of intermediate weights does not need to be committed to Git. For a small, traceable release:
+The checkpoint archive includes SHA-256 checksums for integrity verification. The recorded software environment, dependency versions, and simulator revision are documented under `docs/reproducibility/`.
 
-1. In the **original working venv**, run `python scripts/capture_environment.py` and review `docs/reproducibility/environment.json`. The script records package versions and repository/simulator commit IDs, with no passwords or local absolute paths.
-2. Optionally capture `python -m pip freeze > requirements-lock.local.txt` to document the exact installed dependency graph. **Review the file before publishing**: editable or VCS dependencies may contain local paths or private URLs. This local file is not automatically added to Git.
-3. Run `python scripts/prepare_checkpoint_release.py` from the repository root. This checks both referenced models and writes `dist/release/sac_checkpoints_v1.zip` with their original relative paths and SHA-256 checksums. Inspect the archive before sharing.
-4. Upload that checkpoint ZIP manually to a [GitHub Release](https://github.com/aggeloskolliopoulos/robust-quadrotor-rl/releases); the repository itself can contain only the source and research report. A release must exist before a direct asset download link can be published here.
-5. From a fresh clone, extract the model ZIP into the repository root, install the matching dependencies, and run a quick evaluator.
 
-**Security note:** Only share your own intended model weights. Do not upload `.venv/`, raw replay buffers, access tokens, environment files, private experiment data or the entire `results/checkpoints/` directory.
+### Pretrained SAC checkpoints
+
+The pretrained SAC Baseline 30k and Final 20k models are available in the [v1.0.0 GitHub Release](https://github.com/aggeloskolliopoulos/robust-quadrotor-rl/releases/tag/v1.0.0).
+
+Download `sac_checkpoints_v1.zip` and extract it into the repository root, preserving the original directory structure. The evaluation scripts expect the checkpoints at the paths listed above.
+
+The archive includes SHA-256 checksums for integrity verification. The software environment and dependency versions are documented in `docs/reproducibility/`.
 
 ## License and attribution
 
